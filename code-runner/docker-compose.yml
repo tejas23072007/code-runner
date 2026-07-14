@@ -1,0 +1,42 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - submissions_data:/app/submissions
+    environment:
+      - SANDBOX_IMAGE=code-runner
+      - ALLOWED_ORIGINS=http://localhost,http://localhost:5173
+      - EXECUTION_TIMEOUT_SECONDS=5
+      - MAX_CONCURRENT_EXECUTIONS=5
+      - EXECUTIONS_PER_MINUTE=10/minute
+      - MAX_CODE_LENGTH=50000
+    restart: unless-stopped
+
+  sandbox-builder:
+    image: docker:cli
+    entrypoint: >
+      sh -c "docker build -t code-runner /sandbox"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./docker/sandbox:/sandbox:ro
+    restart: "no"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    environment:
+      - VITE_API_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  submissions_data:

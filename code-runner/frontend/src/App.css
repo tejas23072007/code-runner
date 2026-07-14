@@ -1,0 +1,224 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #1a1a2e;
+  outline: none;
+}
+
+/* ========== Header ========== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 48px;
+  background-color: #16213e;
+  border-bottom: 1px solid #2d2d44;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 16px;
+  font-weight: 700;
+  color: #e0e0e0;
+  letter-spacing: -0.3px;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #2d2d44;
+  color: #6b7280;
+}
+
+.lang-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: #1e3a5f;
+  color: #60a5fa;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.online {
+  background-color: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.5);
+}
+
+.status-dot.offline {
+  background-color: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
+}
+
+.status-text {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.shortcut-hint {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #2d2d44;
+  border: 1px solid #3d3d5c;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.run-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 20px;
+  background-color: #2d6a4f;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.run-btn:hover:not(:disabled) {
+  background-color: #40916c;
+}
+
+.run-btn:disabled {
+  background-color: #374151;
+  cursor: not-allowed;
+  color: #9ca3af;
+}
+
+/* ========== Main Panel ========== */
+.main-panel {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* While the divider is being dragged, lock the cursor to col-resize and
+   disable text selection across the whole panel — otherwise fast mouse
+   movement selects editor/output text instead of resizing. */
+.main-panel.dragging {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.main-panel.dragging * {
+  user-select: none;
+}
+
+.editor-wrapper {
+  min-width: 0;
+}
+
+.divider {
+  width: 4px;
+  background-color: #2d2d44;
+  cursor: col-resize;
+  flex-shrink: 0;
+  transition: background-color 0.15s;
+}
+
+.divider:hover,
+.main-panel.dragging .divider {
+  background-color: #60a5fa;
+}
+
+.output-wrapper {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== Output Panel ========== */
+.output-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #1e1e2e;
+  overflow: hidden;
+}
+
+.output-tabs {
+  display: flex;
+  background-color: #252540;
+  border-bottom: 1px solid #2d2d44;
+  padding: 0 8px;
+  flex-shrink: 0;
+}
+
+.output-tab {
+  padding: 8px 14px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.output-tab:hover {
+  color: #d4d4d4;
+}
+
+.output-tab.active {
+  color: #e0e0e0;
+  border-bottom-color: #60a5fa;
+}
+
+.tab-count {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 8px;
+  background-color: #2d2d44;
+  color: #9ca3af;
+}
+
+.output-content {
+  flex: 1;
+  padding: 16px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.output-line {
+  padding: 1px 0;
+}
+
+.output-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+  font-style: italic;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}

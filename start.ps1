@@ -56,7 +56,7 @@ Write-Host ""
 Write-Host "Starting backend on http://localhost:8000" -ForegroundColor Yellow
 $backendJob = Start-Job -ScriptBlock {
     Set-Location $using:PWD\backend
-    uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    uvicorn main:app --host 0.0.0.0 --port 8000 --loop asyncio
 }
 
 Start-Sleep 2

@@ -4,3 +4,7 @@ dist/
 __pycache__/
 *.pyc
 backend/submissions/
+*.bak
+*.zip
+frontend/dist/
+frontend/node_modules/
